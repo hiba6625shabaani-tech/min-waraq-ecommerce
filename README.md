@@ -1,6 +1,6 @@
 # MIN WARAQ | من ورق
 
-**A Literary E-Commerce Platform**
+**A Literary E-Commerce Web App**
 
 MIN WARAQ is an e-commerce web application designed for selling books, novels, and reading accessories. It focuses on creating a simple and pleasant shopping experience while making literary gifts easier to discover and purchase.
 
