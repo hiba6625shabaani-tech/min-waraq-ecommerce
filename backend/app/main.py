@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from app.routers import (
     products,
     categories,
@@ -15,6 +16,12 @@ app = FastAPI(
     title="Min Waraq API",
     description="Backend API for Min Waraq E-commerce Platform",
     version="1.0.0"
+)
+
+app.mount(
+    "/static",
+    StaticFiles(directory="app/static"),
+    name="static"
 )
 
 app.include_router(products.router)

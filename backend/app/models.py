@@ -74,6 +74,16 @@ class Product(Base):
     )
     UpdatedAt = Column(DateTime, nullable=True)
 
+    OccasionLinks = relationship(
+        "ProductOccasion",
+        back_populates="Product"
+    )
+
+    AgeGroupLinks = relationship(
+        "ProductAgeGroup",
+        back_populates="Product"
+    )
+
 
 class Category(Base):
     __tablename__ = "Categories"
@@ -103,6 +113,10 @@ class Occasion(Base):
     OccasionID = Column(Integer, primary_key=True, autoincrement=True)
     OccasionName = Column(Unicode(200), nullable=False, unique=True)
     IsActive = Column(Boolean, nullable=False, server_default=text("1"))
+    ProductLinks = relationship(
+        "ProductOccasion",
+        back_populates="Occasion"
+    )
 
 
 class AgeGroup(Base):
@@ -121,6 +135,10 @@ class AgeGroup(Base):
     AgeGroupName = Column(Unicode(200), nullable=False, unique=True)
     MinAge = Column(Integer, nullable=True)
     MaxAge = Column(Integer, nullable=True)
+    ProductLinks = relationship(
+        "ProductAgeGroup",
+        back_populates="AgeGroup"
+    )
 
 
 class ProductOccasion(Base):
@@ -139,6 +157,16 @@ class ProductOccasion(Base):
         primary_key=True
     )
 
+    Product = relationship(
+        "Product",
+        back_populates="OccasionLinks"
+    )
+
+    Occasion = relationship(
+        "Occasion",
+        back_populates="ProductLinks"
+    )
+
 
 class ProductAgeGroup(Base):
     __tablename__ = "ProductAgeGroups"
@@ -154,6 +182,16 @@ class ProductAgeGroup(Base):
         Integer,
         ForeignKey("dbo.AgeGroups.AgeGroupID"),
         primary_key=True
+    )
+
+    Product = relationship(
+        "Product",
+        back_populates="AgeGroupLinks"
+    )
+
+    AgeGroup = relationship(
+        "AgeGroup",
+        back_populates="ProductLinks"
     )
 
 

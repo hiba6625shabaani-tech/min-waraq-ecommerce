@@ -2,7 +2,14 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.dependencies import get_current_admin
 from app.database import get_db
-from app.models import Occasion
+from app.models import (
+    Product,
+    Occasion,
+    AgeGroup,
+    ProductOccasion,
+    ProductAgeGroup
+)
+from app.db_utils import commit_or_raise
 from app import schemas
 from app.db_utils import commit_or_raise
 
