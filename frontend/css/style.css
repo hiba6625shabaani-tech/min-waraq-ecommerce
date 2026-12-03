@@ -1,0 +1,75 @@
+/* =================================
+   MIN WARAQ - Design System
+================================= */
+
+/* 1. Color Palette */
+:root {
+    --color-background: #F8F5EF;
+    --color-beige: #EDE6DA;
+    --color-olive: #65745B;
+    --color-brown: #403A33;
+    --color-clay: #B78368;
+    --color-white: #FFFFFF;
+
+    /* 2. Typography */
+    --font-arabic: 'Alexandria', sans-serif;
+    --font-english: 'Cormorant Garamond', serif;
+
+    /* 3. Layout */
+    --container-width: 1200px;
+    --section-spacing: 80px;
+
+    /* 4. Borders & Shadows */
+    --border-color: #E5DED3;
+    --border-radius: 10px;
+    --shadow-soft: 0 4px 20px rgba(64, 58, 51, 0.06);
+}
+
+/* 5. Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 6. Base Styles */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    direction: rtl;
+    background-color: var(--color-background);
+    color: var(--color-brown);
+    font-family: var(--font-arabic);
+    line-height: 1.8;
+}
+
+/* 7. Links */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 8. Images */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* 9. Buttons */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* 10. Main Container */
+.container {
+    width: min(90%, var(--container-width));
+    margin-inline: auto;
+}
+
+/* 11. Section Spacing */
+.section {
+    padding-block: var(--section-spacing);
+}
