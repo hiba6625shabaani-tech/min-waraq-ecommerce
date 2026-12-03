@@ -59,6 +59,27 @@ MinWaraq/
 │       └── MinWaraqDB_Schema.sql
 │
 ├── frontend/
+│   ├── index.html
+│   ├── README.md
+│   ├── pages/
+│   │   ├── shop.html
+│   │   ├── product-details.html
+│   │   ├── cart.html
+│   │   └── checkout.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── shop.js
+│   │   ├── product-details.js
+│   │   └── cart.js
+│   ├── components/
+│   │   ├── navbar.html
+│   │   └── footer.html
+│   └── assets/
+│       ├── images/
+│       └── icons/
+│
 ├── .gitignore
 └── README.md
 ```
