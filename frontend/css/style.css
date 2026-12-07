@@ -5,7 +5,7 @@
 /* 1. Color Palette */
 :root {
     --color-background: #F8F5EF;
-    --color-beige: #EDE6DA;
+    --color-beige: #F1ECE3;
     --color-olive: #65745B;
     --color-brown: #403A33;
     --color-clay: #B78368;
@@ -25,14 +25,17 @@
     --shadow-soft: 0 4px 20px rgba(64, 58, 51, 0.06);
 }
 
-/* 5. Global Reset */
+
+/* =================================
+   Global Reset & Base Styles
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* 6. Base Styles */
 html {
     scroll-behavior: smooth;
 }
@@ -43,33 +46,1018 @@ body {
     color: var(--color-brown);
     font-family: var(--font-arabic);
     line-height: 1.8;
+    padding-top: 88px;
+
 }
 
-/* 7. Links */
 a {
     color: inherit;
     text-decoration: none;
 }
 
-/* 8. Images */
 img {
     max-width: 100%;
     display: block;
 }
 
-/* 9. Buttons */
 button {
     font-family: inherit;
     cursor: pointer;
 }
 
-/* 10. Main Container */
 .container {
     width: min(90%, var(--container-width));
     margin-inline: auto;
 }
 
-/* 11. Section Spacing */
 .section {
     padding-block: var(--section-spacing);
+}
+
+
+/* =================================
+   MIN WARAQ - Navbar
+================================= */
+
+.site-header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+/* Brand */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.5;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 110px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--color-olive);
+}
+
+.brand-tagline {
+    font-size: 10px;
+    color: var(--color-clay);
+    margin-top: 2px;
+}
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    white-space: nowrap;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: var(--color-brown);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-olive);
+}
+
+/* Search */
+
+.nav-search {
+    width: 225px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-inline: 12px;
+    background-color: var(--color-white);
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    transition: border-color 0.2s ease;
+}
+
+.nav-search:focus-within {
+    border-color: var(--color-olive);
+}
+
+.nav-search button {
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    color: var(--color-olive);
+}
+
+.nav-search svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+.nav-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--color-brown);
+}
+
+.nav-search input::placeholder {
+    color: #A49B90;
+}
+
+/* Cart */
+
+.cart-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    color: var(--color-brown);
+}
+
+.cart-link svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-count {
+    min-width: 21px;
+    height: 21px;
+    padding-inline: 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--color-beige);
+    color: var(--color-olive);
+    font-size: 10px;
+}
+
+/* Responsive Navbar */
+
+@media (max-width: 1050px) {
+    .navbar {
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-search {
+        width: 185px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        min-height: auto;
+        padding-block: 16px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .brand {
+        margin-left: auto;
+    }
+
+    .cart-link {
+        order: 2;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .nav-search {
+        order: 4;
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .nav-links {
+        gap: 10px 14px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+}
+
+
+/* =================================
+   MIN WARAQ - Hero Section
+================================= */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+
+
+    /* Editorial Warm Identity */
+    background:
+    radial-gradient(
+        ellipse at 78% 45%,
+        rgba(101, 116, 91, 0.16) 0%,
+        rgba(101, 116, 91, 0.08) 30%,
+        transparent 62%
+    ),
+    radial-gradient(
+        ellipse at 18% 72%,
+        rgba(183, 131, 104, 0.14) 0%,
+        rgba(183, 131, 104, 0.06) 32%,
+        transparent 62%
+    ),
+    linear-gradient(
+        120deg,
+        #F0EAE0 0%,
+        #F4EFE7 48%,
+        #EEE8DE 100%
+    );
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-background)
+    );
+    pointer-events: none;
+}
+
+/* Hero Text */
+
+.hero-text {
+    max-width: 480px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-clay);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.hero-eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background-color: var(--color-clay);
+}
+
+.hero-text h1 {
+    font-size: clamp(27px, 2.8vw, 36px);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.hero-text h1 span {
+    color: var(--color-olive);
+}
+
+.hero-text > p {
+    max-width: 370px;
+    color: #81786D;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 24px;
+}
+
+/* Hero Button */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 23px;
+    background-color: var(--color-olive);
+    color: var(--color-white);
+    border-radius: var(--border-radius);
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: var(--color-brown);
+    transform: translateY(-2px);
+}
+
+.hero-button span {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.hero-button:hover span {
+    transform: translateX(-3px);
+}
+
+/* Hero Visual */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hero Image */
+
+.hero-image {
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 180px 180px 12px 12px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Image Placeholder - Kept for future use */
+
+.hero-image-placeholder {
+    width: 100%;
+    max-width: 470px;
+    height: 390px;
+    background-color: var(--color-beige);
+    border-radius: 180px 180px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-olive);
+}
+
+.hero-image-placeholder span {
+    font-family: var(--font-english);
+    font-size: 34px;
+    letter-spacing: 5px;
+}
+
+.hero-image-placeholder p {
+    font-size: 11px;
+    color: #928778;
+    margin-top: 10px;
+}
+
+/* Hero Edition Signature */
+
+.hero-edition {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 5px;
+    padding-top: 18px;
+    color: var(--color-olive);
+}
+
+.edition-number {
+    font-family: var(--font-english);
+    font-size: 13px;
+    color: var(--color-clay);
+}
+
+.edition-line {
+    width: 55px;
+    height: 1px;
+    background-color: #D8C9B8;
+}
+
+.edition-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #81786D;
+}
+
+/* Responsive Hero */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding-block: 50px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-text {
+        margin-inline: auto;
+    }
+
+    .hero-text > p {
+        margin-inline: auto;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .hero-image {
+        max-width: 340px;
+        height: auto;
+    }
+
+    .hero-image-placeholder {
+        max-width: 340px;
+        height: 280px;
+    }
+
+    .hero-edition {
+        margin-top: -20px;
+        padding-top: 0;
+    }
+}
+
+
+/* =================================
+   MIN WARAQ - Categories Section
+================================= */
+
+.categories {
+    padding-block: 80px;
+    background-color: var(--color-background);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.section-heading h2 {
+    color: var(--color-brown);
+    font-size: clamp(22px, 2.7vw, 28px);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 25px;
+}
+
+/* Category Card */
+
+
+.category-card {
+    display: block;
+    text-align: right;
+    color: var(--color-brown);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Category Image Frame */
+
+.category-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    margin-bottom: 18px;
+    padding: 0;
+    overflow: hidden;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #EDE6DA;
+
+    transition: border-radius 0.3s ease;
+}
+
+.category-card:hover .category-image {
+    border-radius: 12px;
+}
+
+/* Category Images */
+
+.category-image img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+    object-position: center;
+
+    padding: 0;
+    margin: 0;
+
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1);
+}
+
+/* Category Number */
+
+.category-image span {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 2;
+
+    font-family: var(--font-english);
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    color: var(--color-brown);
+    background: rgba(248, 245, 239, 0.88);
+
+    padding: 5px 9px;
+    border-radius: 3px;
+}
+
+/* Individual Category Backgrounds */
+
+.category-books {
+    background: linear-gradient(135deg, #E5D8C5, #D5C5AD);
+}
+
+.category-novels {
+    background: linear-gradient(135deg, #D9DCD0, #BFC8B5);
+}
+
+.category-notebooks {
+    background: linear-gradient(135deg, #E8DCD3, #D8C2B4);
+}
+
+.category-bookmarks {
+    background: linear-gradient(135deg, #D9D5C7, #C6C1AD);
+}
+
+.category-cards {
+    background: linear-gradient(135deg, #E9D9D5, #D8BEB6);
+}
+
+.category-gifts {
+    background: linear-gradient(135deg, #D9DFD4, #BCC9B7);
+}
+
+/* Category Text */
+
+.category-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--color-brown);
+    transition: color 0.3s ease;
+}
+
+.category-card p {
+    color: #81786D;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.category-card:hover h3 {
+    color: var(--color-olive);
+}
+/* Responsive Categories */
+
+@media (max-width: 900px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .categories {
+        padding-block: 65px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 14px;
+    }
+
+    .category-image {
+        height: 190px;
+        padding: 12px;
+    }
+
+    .category-card h3 {
+        font-size: 13px;
+    }
+
+    .category-card p {
+        font-size: 10px;
+    }
+}
+/* =================================
+   MIN WARAQ - Product Card
+================================= */
+
+.product-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-soft);
+}
+
+.product-image {
+    height: 230px;
+    background-color: var(--color-beige);
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-olive);
+}
+
+.product-image-placeholder span {
+    font-family: var(--font-english);
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.product-info {
+    padding: 18px 16px 20px;
+    text-align: right;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-brown);
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #81786D;
+    margin-bottom: 12px;
+}
+
+.product-price {
+    display: block;
+    color: var(--color-olive);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =================================
+   MIN WARAQ - Featured Products
+================================= */
+
+.featured-products {
+    padding-block: 85px;
+    background-color: var(--color-background);
+}
+
+.featured-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    min-height: 100px;
+}
+
+.featured-products-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+/* Responsive Featured Products */
+
+@media (max-width: 900px) {
+    .featured-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .featured-products {
+        padding-block: 65px;
+    }
+
+    .featured-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .featured-products-footer {
+        margin-top: 28px;
+    }
+}
+
+
+/* =================================
+   MIN WARAQ - Literary Quote
+================================= */
+
+.literary-quote {
+    padding-block: 45px 65px;
+    background-color: var(--color-background);
+}
+
+.quote-card {
+    position: relative;
+    max-width: 850px;
+    margin-inline: auto;
+    padding: 48px 30px;
+    text-align: center;
+    background-color: #F1ECE3;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.quote-card::before,
+.quote-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border: 1px solid rgba(101, 116, 91, 0.18);
+    border-radius: 50%;
+}
+
+.quote-card::before {
+    top: -48px;
+    right: -35px;
+}
+
+.quote-card::after {
+    bottom: -48px;
+    left: -35px;
+}
+
+.quote-decoration {
+    display: block;
+    color: var(--color-clay);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.quote-card p {
+    color: var(--color-brown);
+    font-size: 18px;
+    line-height: 2;
+    font-weight: 400;
+}
+
+.quote-line {
+    display: block;
+    width: 38px;
+    height: 1px;
+    margin: 20px auto 12px;
+    background-color: var(--color-clay);
+}
+
+.quote-brand {
+    color: var(--color-olive);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Responsive Literary Quote */
+
+@media (max-width: 550px) {
+    .literary-quote {
+        padding-block: 30px 45px;
+    }
+
+    .quote-card {
+        padding: 38px 20px;
+    }
+
+    .quote-card p {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   MIN WARAQ - Footer
+================================= */
+
+.site-footer {
+    direction: rtl;
+    background-color: #F1ECE3;
+    padding-top: 48px;
+    color: var(--color-brown);
+    text-align: center;
+}
+
+/* Main Layout */
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 35px;
+}
+
+/* Brand */
+
+.footer-brand {
+    text-align: center;
+}
+
+.footer-brand .brand-name {
+    display: inline-block;
+    font-family: var(--font-arabic);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-olive);
+    margin-bottom: 8px;
+}
+
+.footer-brand p {
+    max-width: 420px;
+    margin: 0 auto;
+    color: #81786D;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Navigation Links */
+
+.footer-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.footer-links h3 {
+    display: none;
+}
+
+.footer-links a {
+    color: #81786D;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-olive);
+}
+
+/* Footer Note */
+
+.footer-note {
+    text-align: center;
+}
+
+.footer-note h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-brown);
+    margin-bottom: 6px;
+}
+
+.footer-note p {
+    color: #81786D;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Bottom */
+
+.footer-bottom {
+    border-top: 1px solid rgba(64, 58, 51, 0.12);
+    padding: 17px 20px;
+}
+
+.footer-bottom p {
+    color: #81786D;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 450px) {
+    .site-footer {
+        padding-top: 38px;
+    }
+
+    .footer-content {
+        gap: 22px;
+        padding-bottom: 28px;
+    }
+
+    .footer-links {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .footer-brand p {
+        max-width: 300px;
+    }
+}
+
+/* Hero Brand Logo */
+.hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.hero-logo {
+    width: 85px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    
 }
