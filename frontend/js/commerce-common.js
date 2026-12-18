@@ -111,7 +111,7 @@ function mwAddToDemoCart(product, quantity = 1) {
   else
     cart.push({
       ProductID: id,
-      ProductName: product.ProductName ?? product.name,
+      ProductName: product.ProductName ?? product.name ?? product.title,
       Description: product.Description ?? product.description ?? "",
       Price: Number(product.Price ?? product.price),
       ImageURL: product.ImageURL ?? product.image ?? "",

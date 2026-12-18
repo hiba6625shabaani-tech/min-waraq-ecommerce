@@ -49,7 +49,7 @@ async function loadFeaturedProducts() {
     if (!container) return;
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/products/");
+        const response = await fetch("http://127.0.0.1:8001/products/");
 
         if (!response.ok) {
             throw new Error("Failed to load products");
@@ -68,7 +68,7 @@ async function loadFeaturedProducts() {
             card.className = "product-card";
 
              const imageUrl = product.ImageURL
-    ? `http://127.0.0.1:8000${product.ImageURL.startsWith("/")
+    ? `http://127.0.0.1:8001${product.ImageURL.startsWith("/")
         ? product.ImageURL
         : "/" + product.ImageURL}`
     : null;

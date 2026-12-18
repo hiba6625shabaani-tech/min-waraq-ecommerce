@@ -1,4 +1,3 @@
-
 async function renderCart() {
   const host = document.getElementById("cart-content");
 
@@ -29,7 +28,7 @@ async function renderCart() {
 
   const subtotal = cart.reduce(
     (sum, item) => sum + Number(item.Price) * Number(item.Quantity),
-    0
+    0,
   );
 
   host.innerHTML = `
@@ -37,13 +36,17 @@ async function renderCart() {
 
       <section class="commerce-card cart-items">
 
-        ${cart.map(item => `
+        ${cart
+          .map(
+            (item) => `
           <article class="cart-row" data-id="${item.ProductID}">
 
             <img
-              src="${item.ImageURL?.startsWith("../")
-                ? item.ImageURL
-                : mwImageUrl(item.ImageURL)}"
+              src="${
+                item.ImageURL?.startsWith("../")
+                  ? item.ImageURL
+                  : mwImageUrl(item.ImageURL)
+              }"
               alt="${item.ProductName}"
               onerror="this.src='../assets/images/products/atomic-habits.jpg'"
             >
@@ -92,7 +95,9 @@ async function renderCart() {
             </strong>
 
           </article>
-        `).join("")}
+        `,
+          )
+          .join("")}
 
       </section>
 
@@ -102,7 +107,10 @@ async function renderCart() {
 
         <div class="summary-line">
           <span>عدد القطع</span>
-          <span>${cart.reduce((sum, item) => sum + Number(item.Quantity), 0)}</span>
+          <span>${cart.reduce(
+            (sum, item) => sum + Number(item.Quantity),
+            0,
+          )}</span>
         </div>
 
         <div class="summary-line">
@@ -137,113 +145,76 @@ async function renderCart() {
     </div>
   `;
 
-  host.querySelectorAll(".cart-row").forEach(row => {
+  host.querySelectorAll(".cart-row").forEach((row) => {
+    const id = String(row.dataset.id);
 
-    const id = Number(row.dataset.id);
-
-    row.querySelectorAll("[data-action]").forEach(button => {
-
+    row.querySelectorAll("[data-action]").forEach((button) => {
       button.addEventListener("click", async () => {
-
         const action = button.dataset.action;
 
         if (mwUseApiCart()) {
-
-          const item = cart.find(
-            x => Number(x.ProductID) === id
-          );
+          const item = cart.find((x) => String(x.ProductID) === id);
 
           if (!item) return;
 
           try {
-
             if (action === "remove") {
-
               await mwDeleteApiCartItem(item.CartItemID);
-
             } else if (action === "minus") {
-
               if (Number(item.Quantity) > 1) {
                 await mwChangeApiCartItem(
                   item.CartItemID,
-                  Number(item.Quantity) - 1
+                  Number(item.Quantity) - 1,
                 );
               } else {
                 await mwDeleteApiCartItem(item.CartItemID);
               }
-
             } else if (action === "plus") {
-
               await mwChangeApiCartItem(
                 item.CartItemID,
-                Number(item.Quantity) + 1
+                Number(item.Quantity) + 1,
               );
-
             }
 
             await renderCart();
-
           } catch (error) {
             alert(error.message);
           }
-
         } else {
-
           let items = mwGetCart();
 
-          const item = items.find(
-            x => Number(x.ProductID) === id
-          );
+          const item = items.find((x) => String(x.ProductID) === id);
 
           if (!item) return;
 
           if (action === "plus") {
-
             item.Quantity = Math.min(
               Number(item.StockQuantity || 99),
-              Number(item.Quantity) + 1
+              Number(item.Quantity) + 1,
             );
-
           }
 
           if (action === "minus") {
-
             const currentQuantity = Number(item.Quantity);
 
             if (currentQuantity > 1) {
-
               item.Quantity = currentQuantity - 1;
-
             } else {
-
-              items = items.filter(
-                x => Number(x.ProductID) !== id
-              );
-
+              items = items.filter((x) => String(x.ProductID) !== id);
             }
-
           }
 
           if (action === "remove") {
-
-            items = items.filter(
-              x => Number(x.ProductID) !== id
-            );
-
+            items = items.filter((x) => String(x.ProductID) !== id);
           }
 
           mwSaveCart(items);
 
           await renderCart();
-
         }
-
       });
-
     });
-
   });
-
 }
 
 document.addEventListener("DOMContentLoaded", renderCart);

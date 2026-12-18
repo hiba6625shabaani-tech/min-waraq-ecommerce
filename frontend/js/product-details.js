@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const DETAILS_API_BASE_URL = "http://127.0.0.1:8001";
 
 function getProductId() {
   return new URLSearchParams(window.location.search).get("id");
@@ -12,14 +12,14 @@ function getProductImage(imageURL) {
     return imageURL;
   }
 
-  return API_BASE_URL +
+  return DETAILS_API_BASE_URL +
     (imageURL.startsWith("/") ? "" : "/") +
     imageURL;
 }
 
 async function getProductFromAPI(id) {
   const response = await fetch(
-    `${API_BASE_URL}/products/${encodeURIComponent(id)}`
+    `${DETAILS_API_BASE_URL}/products/${encodeURIComponent(id)}`
   );
 
   if (response.status === 404) {
@@ -83,12 +83,45 @@ function renderProduct(product, container) {
       </p>
 
       <div class="commerce-actions">
+        <button
+          id="add-to-cart-btn"
+          class="mw-primary-btn"
+          ${product.stockQuantity <= 0 ? "disabled" : ""}
+        >
+          أضف إلى السلة
+        </button>
+
         <a class="mw-secondary-btn" href="shop.html">
           العودة إلى المتجر
         </a>
       </div>
+
+      <p id="cart-message" aria-live="polite"></p>
     </div>
   `;
+
+  const addButton = document.getElementById("add-to-cart-btn");
+  const cartMessage = document.getElementById("cart-message");
+
+  addButton.addEventListener("click", async () => {
+    addButton.disabled = true;
+    cartMessage.textContent = "جارٍ إضافة المنتج...";
+
+    try {
+      await mwAddCartItem(product, 1);
+
+      cartMessage.textContent = "تمت إضافة المنتج إلى السلة.";
+
+      if (typeof mwUpdateCartCount === "function") {
+        await mwUpdateCartCount();
+      }
+    } catch (error) {
+      console.error("Failed to add product to cart:", error);
+      cartMessage.textContent = "تعذرت إضافة المنتج. حاولي مجددًا.";
+    } finally {
+      addButton.disabled = product.stockQuantity <= 0;
+    }
+  });
 }
 
 async function loadProductDetails() {
@@ -135,3 +168,5 @@ function showProductError(container, message) {
 }
 
 document.addEventListener("DOMContentLoaded", loadProductDetails);
+
+

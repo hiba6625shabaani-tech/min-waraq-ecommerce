@@ -389,7 +389,7 @@
   ];
 
   const FALLBACK_PRODUCTS = PRODUCTS;
-  const API_BASE_URL = "http://127.0.0.1:8000";
+  const API_BASE_URL = "http://127.0.0.1:8001";
 
   /* =================================
        LOAD PRODUCTS FROM API
@@ -476,6 +476,7 @@
         "Min Waraq: API products loaded.",
         PRODUCTS.length
       );
+
     } catch (error) {
       console.warn(
         "Min Waraq: using fallback products.",
@@ -543,22 +544,53 @@
       );
 
       return Array.isArray(savedCart) ? savedCart : [];
+
     } catch (error) {
       console.error("Cart reading error:", error);
       return [];
     }
   }
 
-  function refreshCartCount() {
-    const cart = readCart();
+  async function refreshCartCount() {
+    try {
+      let cart;
 
-    const total = cart.reduce((sum, item) => {
-      return sum + (Number(item.Quantity ?? item.qty) || 0);
-    }, 0);
+      // Prefer the shared cart function.
+      // It returns the active cart: API or local storage.
+      if (typeof mwFetchCart === "function") {
+        cart = await mwFetchCart();
+      } else {
+        cart = readCart();
+      }
 
-    document.querySelectorAll(".cart-count").forEach((badge) => {
-      badge.textContent = total;
-    });
+      const total = Array.isArray(cart)
+        ? cart.reduce((sum, item) => {
+            return sum + (
+              Number(item.Quantity ?? item.qty) || 0
+            );
+          }, 0)
+        : 0;
+
+      document.querySelectorAll(".cart-count").forEach((badge) => {
+        badge.textContent = total;
+      });
+
+    } catch (error) {
+      console.error("Cart count update error:", error);
+
+      // Local cart fallback if the shared request fails.
+      const cart = readCart();
+
+      const total = cart.reduce((sum, item) => {
+        return sum + (
+          Number(item.Quantity ?? item.qty) || 0
+        );
+      }, 0);
+
+      document.querySelectorAll(".cart-count").forEach((badge) => {
+        badge.textContent = total;
+      });
+    }
   }
 
   window.refreshShopCartCount = refreshCartCount;
@@ -576,59 +608,103 @@
     }, 2200);
   }
 
-  function addToCart(productId) {
+  async function addToCart(productId) {
     const product = PRODUCTS.find(
       (item) => String(item.id) === String(productId)
     );
 
     if (!product) return;
 
-    // Convert existing cart items to the unified structure.
-    const cart = readCart().map((item) => ({
-      ProductID: String(item.ProductID ?? item.id),
-      ProductName: item.ProductName ?? item.title ?? "",
-      Description:
-        item.Description ?? item.description ?? "",
-      Price: Number(item.Price ?? item.price ?? 0),
-      ImageURL: item.ImageURL ?? item.image ?? "",
-      StockQuantity: Number(
-        item.StockQuantity ?? item.stockQuantity ?? 10
-      ),
-      Quantity: Number(item.Quantity ?? item.qty ?? 1),
-    }));
-
-    const existingProduct = cart.find(
-      (item) => item.ProductID === String(product.id)
-    );
-
-    if (existingProduct) {
-      existingProduct.Quantity += 1;
-    } else {
-      cart.push({
-        ProductID: String(product.id),
-        ProductName: product.title,
-        Description: product.description ?? "",
-        Price: Number(product.price),
-        ImageURL: product.image ?? "",
-        StockQuantity: Number(product.stockQuantity ?? 10),
-        Quantity: 1,
-      });
+    // Check product availability when stock is known.
+    if (
+      product.stockQuantity !== undefined &&
+      Number(product.stockQuantity) <= 0
+    ) {
+      showToast("هذا المنتج غير متوفر حاليًا.");
+      return;
     }
 
+    const isNumericID = /^\d+$/.test(String(product.id));
+
     try {
+      // Database products must have numeric IDs.
+      if (isNumericID) {
+        if (typeof mwAddCartItem !== "function") {
+          throw new Error(
+            "Shared cart function mwAddCartItem is unavailable."
+          );
+        }
+
+        await mwAddCartItem(product, 1);
+
+        await refreshCartCount();
+
+        showToast(
+          `تمت إضافة "${product.title}" إلى السلة`
+        );
+
+        return;
+      }
+
+      // Fallback products have text IDs.
+      // Do not send them to the database cart.
+      if (
+        typeof mwUseApiCart === "function" &&
+        mwUseApiCart()
+      ) {
+        showToast(
+          "هذا المنتج الاحتياطي غير متاح في السلة المرتبطة بالخادم."
+        );
+        return;
+      }
+
+      // Preserve local storage support for fallback products.
+      const cart = readCart().map((item) => ({
+        ProductID: String(item.ProductID ?? item.id),
+        ProductName: item.ProductName ?? item.title ?? "",
+        Description:
+          item.Description ?? item.description ?? "",
+        Price: Number(item.Price ?? item.price ?? 0),
+        ImageURL: item.ImageURL ?? item.image ?? "",
+        StockQuantity: Number(
+          item.StockQuantity ?? item.stockQuantity ?? 10
+        ),
+        Quantity: Number(item.Quantity ?? item.qty ?? 1),
+      }));
+
+      const existingProduct = cart.find(
+        (item) => item.ProductID === String(product.id)
+      );
+
+      if (existingProduct) {
+        existingProduct.Quantity += 1;
+
+      } else {
+        cart.push({
+          ProductID: String(product.id),
+          ProductName: product.title,
+          Description: product.description ?? "",
+          Price: Number(product.price),
+          ImageURL: product.image ?? "",
+          StockQuantity: Number(product.stockQuantity ?? 10),
+          Quantity: 1,
+        });
+      }
+
       localStorage.setItem(
         "minWaraqCart",
         JSON.stringify(cart)
       );
 
-      refreshCartCount();
+      await refreshCartCount();
 
       showToast(
         `تمت إضافة "${product.title}" إلى السلة`
       );
+
     } catch (error) {
-      console.error("Cart saving error:", error);
-      showToast("تعذّر حفظ المنتج في السلة.");
+      console.error("Cart addition error:", error);
+      showToast("تعذّرت إضافة المنتج إلى السلة.");
     }
   }
 
@@ -701,10 +777,12 @@
       filteredProducts.sort(
         (a, b) => a.price - b.price
       );
+
     } else if (state.sort === "price-desc") {
       filteredProducts.sort(
         (a, b) => b.price - a.price
       );
+
     } else if (state.sort === "name-asc") {
       filteredProducts.sort(
         (a, b) => a.title.localeCompare(b.title, "ar")
@@ -736,6 +814,10 @@
       product.category === "books" && product.subCategoryLabel
         ? `<span class="product-badge-sub">${product.subCategoryLabel}</span>`
         : "";
+
+    const isOutOfStock =
+      product.stockQuantity !== undefined &&
+      Number(product.stockQuantity) <= 0;
 
     return `
       <article class="shop-product-card">
@@ -794,8 +876,9 @@
                 type="button"
                 class="btn-add-cart"
                 data-add-id="${product.id}"
+                ${isOutOfStock ? "disabled" : ""}
               >
-                أضف إلى السلة
+                ${isOutOfStock ? "غير متوفر" : "أضف إلى السلة"}
               </button>
 
             </div>
@@ -923,6 +1006,7 @@
 
     if (state.category === "all") {
       url.searchParams.delete("category");
+
     } else {
       url.searchParams.set(
         "category",
@@ -1113,10 +1197,10 @@
 
     updatePage();
 
-    refreshCartCount();
+    await refreshCartCount();
 
     // Automatically show products when arriving
-    // from a category link in the navbar
+    // from a category link in the navbar.
 
     const params = new URLSearchParams(
       window.location.search
@@ -1132,7 +1216,7 @@
     }
   }
 
-  // Run only on the shop page
+  // Run only on the shop page.
 
   if (
     window.location.pathname
@@ -1148,4 +1232,5 @@
       initializeShop();
     }
   }
+
 })();
