@@ -20,9 +20,6 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/shop-page.css">
 
-  
-    
-
 </head>
 
 <body>
@@ -32,52 +29,46 @@
 
     <main>
 
-        <!-- Shop Introduction -->
-        <section class="shop-hero">
-
-            <div class="container shop-hero-inner">
-
-                <div class="shop-hero-text">
-
-                    <span class="shop-eyebrow">
-                        من ورق • للقراءة أثرٌ يبقى
-                    </span>
-
-                    <h1 class="shop-title">
-                        متجر من ورق
-                    </h1>
-
-                    <p class="shop-lead">
-                        اكتشف تشكيلتنا المختارة من الكتب والروايات،
-                        ومستلزمات القراءة والكتابة،
-                        والهدايا الأدبية التي تضيف لمسة مميزة لكل قارئ.
-                    </p>
-
-                </div>
-
-                <div class="shop-hero-visual">
-
-                    <img
-                        src="../assets/images/hero-min-waraq.png"
-                        alt="أجواء القراءة والكتب من متجر من ورق"
-                        onerror="this.parentElement.style.display='none';"
-                    >
-
-                </div>
-
-            </div>
-
-        </section>
-
-
         <!-- Shop Products -->
         <section class="shop-main" aria-label="منتجات المتجر">
 
             <div class="container">
 
-                <!-- Categories and Filters -->
-                <div class="shop-filter-bar">
+                <!-- Shop Heading -->
+                <div class="shop-heading">
 
+                    <span class="shop-heading-label">
+                        MIN WARAQ COLLECTION
+                    </span>
+
+                    <h1>تصفّح مجموعتنا</h1>
+
+                    <p>
+                        اختيارات ورقية وأدبية ترافق لحظاتك الجميلة.
+                    </p>
+
+                </div>
+
+
+                <!-- Shop Browse -->
+                <div class="shop-browse">
+
+                    <!-- Search -->
+                    <div class="shop-search">
+
+                        <input
+                            type="search"
+                            id="shopSearchInput"
+                            class="shop-search-input"
+                            placeholder="ابحثي عن كتاب أو منتج..."
+                            aria-label="البحث عن المنتجات"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- Categories -->
                     <div
                         id="shopCategoryTabs"
                         class="shop-tabs"
@@ -124,100 +115,77 @@
                     </div>
 
 
-                    <div class="shop-controls">
+                    <!-- Results Toolbar -->
+                    <div class="shop-results-toolbar">
 
-                        <!-- Search -->
-                        <div class="shop-search">
+                        <!-- Sorting and Filters -->
+                        <div class="shop-controls">
 
-                            <input
-                                type="search"
-                                id="shopSearchInput"
-                                class="shop-search-input"
-                                placeholder="ابحثي عن كتاب أو منتج..."
-                                aria-label="البحث عن المنتجات"
-                                autocomplete="off"
+                            <!-- Book Subcategories -->
+                            <select
+                                id="bookSubcategorySelect"
+                                class="shop-select"
+                                aria-label="أقسام الكتب"
+                                hidden
                             >
+
+                                <option value="all">
+                                    كل أقسام الكتب
+                                </option>
+
+                                <option value="heritage">
+                                    التراث والفكر الإسلامي
+                                </option>
+
+                                <option value="world-novels">
+                                    الروايات العالمية
+                                </option>
+
+                                <option value="arabic-literature">
+                                    الأدب العربي
+                                </option>
+
+                            </select>
+
+
+                            <!-- Sorting -->
+                            <select
+                                id="shopSortSelect"
+                                class="shop-select"
+                                aria-label="ترتيب المنتجات"
+                            >
+
+                                <option value="default">
+                                    الترتيب الافتراضي
+                                </option>
+
+                                <option value="price-asc">
+                                    السعر: من الأقل إلى الأعلى
+                                </option>
+
+                                <option value="price-desc">
+                                    السعر: من الأعلى إلى الأقل
+                                </option>
+
+                                <option value="name-asc">
+                                    الاسم: أ - ي
+                                </option>
+
+                            </select>
+
+
+                            <!-- Reset -->
+                            <button
+                                type="button"
+                                id="shopResetBtn"
+                                class="shop-reset-btn"
+                            >
+                                إعادة ضبط
+                            </button>
 
                         </div>
 
-
-                        <!-- Book Subcategories -->
-                        <select
-                            id="bookSubcategorySelect"
-                            class="shop-select"
-                            aria-label="أقسام الكتب"
-                            hidden
-                        >
-
-                            <option value="all">
-                                كل أقسام الكتب
-                            </option>
-
-                            <option value="heritage">
-                                التراث والفكر الإسلامي
-                            </option>
-
-                            <option value="world-novels">
-                                الروايات العالمية
-                            </option>
-
-                            <option value="arabic-literature">
-                                الأدب العربي
-                            </option>
-
-                        </select>
-
-
-                        <!-- Sorting -->
-                        <select
-                            id="shopSortSelect"
-                            class="shop-select"
-                            aria-label="ترتيب المنتجات"
-                        >
-
-                            <option value="default">
-                                الترتيب الافتراضي
-                            </option>
-
-                            <option value="price-asc">
-                                السعر: من الأقل إلى الأعلى
-                            </option>
-
-                            <option value="price-desc">
-                                السعر: من الأعلى إلى الأقل
-                            </option>
-
-                            <option value="name-asc">
-                                الاسم: أ - ي
-                            </option>
-
-                        </select>
-
-
-                        <!-- Reset -->
-                        <button
-                            type="button"
-                            id="shopResetBtn"
-                            class="shop-reset-btn"
-                        >
-                            إعادة ضبط
-                        </button>
-
                     </div>
-
-                </div>
-
-
-                <!-- Products Information -->
-                <div class="shop-meta-row">
-
-                    <span id="shopCountLabel">
-                        عرض المنتجات
-                    </span>
-
-                    <span id="shopActiveFilterLabel">
-                        الفئة: الكل
-                    </span>
 
                 </div>
 
@@ -250,117 +218,10 @@
 
 
     <!-- Shared Commerce Functions -->
-<script src="../js/commerce-common.js"></script>
+    <script src="../js/commerce-common.js"></script>
 
-<!-- Shop JavaScript -->
-<script src="../js/shop.js"></script>
-
-
-    <!-- Load Shared Components -->
-    <script>
-
-        (async function loadShopComponents() {
-
-            const components = [
-
-                {
-                    id: "navbar-placeholder",
-                    path: "../components/navbar.html"
-                },
-
-                {
-                    id: "footer-placeholder",
-                    path: "../components/footer.html"
-                }
-
-            ];
-
-
-            for (const component of components) {
-
-                const target =
-                    document.getElementById(component.id);
-
-                if (!target) continue;
-
-                try {
-
-                    const response = await fetch(component.path);
-
-                    if (!response.ok) {
-                        throw new Error(
-                            "Unable to load " + component.path
-                        );
-                    }
-
-                    target.innerHTML = await response.text();
-
-                } catch (error) {
-
-                    console.error(
-                        "Component loading error:",
-                        error
-                    );
-
-                }
-
-            }
-
-
-            // Highlight Active Navigation Link
-
-            const params =
-                new URLSearchParams(window.location.search);
-
-            const currentCategory =
-                params.get("category") || "all";
-
-            const navLinks =
-                document.querySelectorAll(".nav-links a");
-
-
-            navLinks.forEach(link => {
-
-                const url = new URL(link.href);
-
-                const category =
-                    url.searchParams.get("category");
-
-                const isActive =
-                    currentCategory === "all"
-                        ? url.pathname.endsWith("/shop.html") && !category
-                        : category === currentCategory;
-
-
-                link.classList.toggle("active", isActive);
-
-
-                if (isActive) {
-
-                    link.setAttribute("aria-current", "page");
-
-                } else {
-
-                    link.removeAttribute("aria-current");
-
-                }
-
-            });
-
-
-            // Refresh Cart Counter
-
-            if (
-                typeof window.refreshShopCartCount === "function"
-            ) {
-
-                window.refreshShopCartCount();
-
-            }
-
-        })();
-
-    </script>
+    <!-- Shop JavaScript -->
+    <script src="../js/shop.js"></script>
 
 </body>
 

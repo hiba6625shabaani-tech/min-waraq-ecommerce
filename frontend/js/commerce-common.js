@@ -151,18 +151,48 @@ async function mwUpdateCartCount() {
 async function mwLoadSharedComponents() {
   const navbar = document.getElementById("navbar-placeholder");
   const footer = document.getElementById("footer-placeholder");
+
   try {
     if (navbar) {
       const response = await fetch("../components/navbar.html");
-      if (response.ok) navbar.innerHTML = await response.text();
+
+      if (!response.ok) {
+        throw new Error("Failed to load navbar");
+      }
+
+      navbar.innerHTML = await response.text();
+
+      // Highlight the current navigation page
+      const currentPath = window.location.pathname;
+      const navLinks = navbar.querySelectorAll(".nav-links a");
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+      });
+
+      const activeLink = Array.from(navLinks).find(
+        link => new URL(link.href).pathname === currentPath
+      );
+
+      if (activeLink) {
+        activeLink.classList.add("active");
+      }
     }
+
     if (footer) {
       const response = await fetch("../components/footer.html");
-      if (response.ok) footer.innerHTML = await response.text();
+
+      if (!response.ok) {
+        throw new Error("Failed to load footer");
+      }
+
+      footer.innerHTML = await response.text();
     }
+
   } catch (error) {
     console.error("Shared components:", error);
   }
+
   mwUpdateCartCount();
 }
 

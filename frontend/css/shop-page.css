@@ -1,32 +1,109 @@
 /* =================================
-   4. SHOP SEARCH
+   MIN WARAQ - SHOP PAGE
+   Unified Design System
 ================================= */
 
+
+/* =================================
+   1. SHOP MAIN
+================================= */
+
+.shop-main {
+    min-height: 70vh;
+    padding: 0 0 80px;
+    background-color: var(--color-background);
+}
+
+.shop-main > .container {
+    max-width: 1200px;
+}
+
+
+/* =================================
+   2. SHOP HEADING
+================================= */
+
+.shop-heading {
+    text-align: center;
+    padding: 42px 20px 35px;
+}
+
+.shop-heading-label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--color-clay);
+    font-family: var(--font-english);
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.shop-heading h1 {
+    margin: 0 0 12px;
+
+    color: var(--color-brown);
+    font-family: var(--font-arabic);
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.shop-heading p {
+    margin: 0;
+
+    color: #81786D;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =================================
+   3. SHOP BROWSE LAYOUT
+================================= */
+
+.shop-browse {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 23px;
+
+    margin-bottom: 32px;
+}
+
+
+/* =================================
+   4. SEARCH
+================================= */
+
+
 .shop-search {
-    flex: 1 1 220px;
-    min-width: 200px;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
 }
 
 .shop-search-input {
     display: block;
     width: 100%;
-    min-height: 36px;
-    padding: 8px 14px;
+    height: 52px;
+    padding: 0 23px;
 
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border: 1px solid #E5DED2;
+    border-radius: 30px;
 
-    background-color: var(--color-background);
+    background-color: #FFFFFF;
     color: var(--color-brown);
 
     font-family: var(--font-arabic);
-    font-size: 11px;
+    font-size: 12px;
 
+    text-align: right;
     outline: none;
 
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+    box-shadow: 0 3px 14px rgba(64, 58, 51, 0.045);
+
+    transition: all 0.25s ease;
 }
 
 .shop-search-input::placeholder {
@@ -35,151 +112,45 @@
 
 .shop-search-input:focus {
     border-color: var(--color-olive);
-    box-shadow: 0 0 0 3px rgba(101, 116, 91, 0.10);
+    box-shadow: 0 4px 16px rgba(101, 116, 91, 0.10);
 }
 
 .shop-search-input::-webkit-search-cancel-button {
     cursor: pointer;
 }
 
-
 /* =================================
-   MIN WARAQ - SHOP PAGE
+   5. CATEGORY TABS
 ================================= */
-
-
-/* =================================
-   5. SHOP HERO
-================================= */
-
-.shop-hero {
-    background-color: var(--color-beige);
-    border-bottom: 1px solid var(--border-color);
-    padding: 20px 0;
-}
-
-.shop-hero-inner {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 30px;
-}
-
-.shop-hero-text {
-    max-width: 520px;
-}
-
-.shop-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    margin-bottom: 9px;
-
-    color: var(--color-clay);
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.shop-eyebrow::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background-color: var(--color-clay);
-}
-
-.shop-title {
-    margin-bottom: 9px;
-
-    color: var(--color-brown);
-    font-size: clamp(25px, 3vw, 33px);
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-.shop-lead {
-    max-width: 460px;
-    margin: 0;
-
-    color: #81786D;
-    font-size: 12px;
-    line-height: 2;
-}
-
-.shop-hero-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.shop-hero-visual img {
-    display: block;
-
-    width: 100%;
-    max-width: 440px;
-
-    aspect-ratio: 16 / 9;
-    height: auto;
-
-    object-fit: cover;
-    object-position: center;
-
-    border-radius: 8px;
-}
-
-
-/* =================================
-   6. SHOP MAIN
-================================= */
-
-.shop-main {
-    padding: 22px 0 70px;
-    background-color: var(--color-background);
-}
-
-
-/* =================================
-   7. CATEGORY FILTERS
-================================= */
-
-.shop-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-
-    margin-bottom: 18px;
-    padding: 15px 18px;
-
-    background-color: var(--color-white);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-
-    box-shadow: var(--shadow-soft);
-}
 
 .shop-tabs {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+
+    width: 100%;
 }
 
 .shop-tab-btn {
-    padding: 8px 14px;
+    min-height: 41px;
+    padding: 9px 20px;
 
     border: 1px solid var(--border-color);
-    border-radius: 30px;
+    border-radius: 8px;
 
-    background-color: var(--color-background);
+    background-color: transparent;
     color: var(--color-brown);
 
     font-family: var(--font-arabic);
-    font-size: 11px;
+    font-size: 12px;
 
     cursor: pointer;
-    transition: 0.2s ease;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
 }
 
 .shop-tab-btn:hover {
@@ -188,32 +159,72 @@
 }
 
 .shop-tab-btn.active {
-    background-color: var(--color-olive);
     border-color: var(--color-olive);
+    background-color: var(--color-olive);
     color: var(--color-white);
 }
 
 
 /* =================================
-   8. SORT AND FILTER CONTROLS
+   6. RESULTS TOOLBAR
 ================================= */
+
+.shop-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 17px 0;
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* Results information */
+
+.shop-results-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: var(--color-brown);
+    font-size: 12px;
+}
+
+#shopCountLabel {
+    font-weight: 600;
+}
+
+#shopActiveFilterLabel {
+    color: #81786D;
+    font-size: 11px;
+}
+
+
+/* Sort and reset controls */
 
 .shop-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 9px;
+
+    width: auto;
+    padding: 0;
+    border: none;
 }
 
 .shop-select,
 .shop-reset-btn {
-    min-height: 36px;
-    padding: 7px 11px;
+    min-height: 41px;
+    padding: 8px 13px;
 
     border: 1px solid var(--border-color);
     border-radius: 8px;
 
-    background-color: var(--color-background);
+    background-color: var(--color-white);
     color: var(--color-brown);
 
     font-family: var(--font-arabic);
@@ -221,18 +232,25 @@
 }
 
 .shop-select {
+    min-width: 180px;
     cursor: pointer;
 }
 
 .shop-select:focus,
 .shop-reset-btn:focus {
     outline: 1px solid var(--color-olive);
+    outline-offset: 2px;
 }
 
 .shop-reset-btn {
-    background-color: var(--color-white);
+    min-width: 100px;
+
+    background-color: transparent;
     cursor: pointer;
-    transition: 0.2s ease;
+
+    transition:
+        border-color 0.25s ease,
+        color 0.25s ease;
 }
 
 .shop-reset-btn:hover {
@@ -240,43 +258,33 @@
     color: var(--color-clay);
 }
 
+
+/* Hidden elements */
+
 [hidden] {
     display: none !important;
 }
 
 
 /* =================================
-   9. PRODUCTS INFORMATION
-================================= */
-
-.shop-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-
-    margin-bottom: 18px;
-
-    color: #81786D;
-    font-size: 12px;
-}
-
-
-/* =================================
-   10. PRODUCTS GRID
+   7. PRODUCTS GRID
 ================================= */
 
 .shop-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    gap: 22px;
+    gap: 24px;
 }
 
 #shopProductsGrid {
     scroll-margin-top: 110px;
 }
+
+
+/* =================================
+   8. PRODUCT CARD
+================================= */
 
 .shop-product-card {
     display: flex;
@@ -285,20 +293,24 @@
     min-width: 0;
     overflow: hidden;
 
-    background-color: var(--color-white);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
 
-    transition: box-shadow 0.2s ease;
+    background-color: var(--color-white);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .shop-product-card:hover {
+    transform: translateY(-4px);
     box-shadow: var(--shadow-soft);
 }
 
 
 /* =================================
-   11. PRODUCT IMAGES
+   9. PRODUCT IMAGE
 ================================= */
 
 .product-thumb {
@@ -318,26 +330,34 @@
 
     width: 100%;
     height: 100%;
-
     padding: 0;
 
     object-fit: contain;
     object-position: center;
+
+    transition: transform 0.35s ease;
+}
+
+.shop-product-card:hover .product-thumb img {
+    transform: scale(1.035);
 }
 
 
 /* =================================
-   12. PRODUCT INFORMATION
+   10. PRODUCT CONTENT
 ================================= */
 
 .product-content {
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: 8px;
+    gap: 9px;
 
-    padding: 16px;
+    padding: 17px;
 }
+
+
+/* Product badges */
 
 .product-badges {
     display: flex;
@@ -365,23 +385,30 @@
     font-size: 10px;
 }
 
+
+/* Product title */
+
 .product-title {
     margin: 2px 0 0;
 
     color: var(--color-brown);
     font-size: 14px;
     font-weight: 600;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 .product-title a {
     color: inherit;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .product-title a:hover {
     color: var(--color-olive);
 }
+
+
+/* Author and description */
 
 .product-author {
     color: var(--color-clay);
@@ -399,7 +426,7 @@
 
 
 /* =================================
-   13. PRICE AND BUTTONS
+   11. PRODUCT FOOTER
 ================================= */
 
 .product-footer {
@@ -410,7 +437,7 @@
     gap: 10px;
 
     margin-top: 8px;
-    padding-top: 12px;
+    padding-top: 13px;
 
     border-top: 1px solid var(--border-color);
 }
@@ -429,14 +456,17 @@
     gap: 7px;
 }
 
+
+/* Product buttons */
+
 .btn-details,
 .btn-add-cart {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    min-height: 34px;
-    padding: 7px 11px;
+    min-height: 36px;
+    padding: 7px 12px;
 
     border-radius: 7px;
 
@@ -446,7 +476,11 @@
     white-space: nowrap;
 
     cursor: pointer;
-    transition: 0.2s ease;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
 .btn-details {
@@ -473,13 +507,13 @@
 
 
 /* =================================
-   14. EMPTY RESULTS
+   12. EMPTY RESULTS
 ================================= */
 
 .shop-empty-state {
     grid-column: 1 / -1;
 
-    padding: 40px 20px;
+    padding: 45px 20px;
 
     border: 1px dashed var(--border-color);
     border-radius: var(--border-radius);
@@ -497,7 +531,7 @@
 }
 
 .shop-empty-state button {
-    padding: 8px 15px;
+    padding: 9px 17px;
 
     border: none;
     border-radius: 7px;
@@ -513,7 +547,7 @@
 
 
 /* =================================
-   15. CART NOTIFICATION
+   13. CART NOTIFICATION
 ================================= */
 
 .shop-toast {
@@ -537,7 +571,9 @@
     pointer-events: none;
     transform: translateY(10px);
 
-    transition: 0.25s ease;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
 }
 
 .shop-toast.show {
@@ -547,161 +583,113 @@
 
 
 /* =================================
-   16. TABLET RESPONSIVE
+   14. TABLET
 ================================= */
 
 @media (max-width: 960px) {
 
     .shop-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
     }
 
-    .shop-hero-inner {
-        gap: 20px;
+    .shop-results-toolbar {
+        align-items: flex-start;
     }
 
 }
 
 
 /* =================================
-   17. MOBILE RESPONSIVE
+   15. MOBILE
 ================================= */
 
 @media (max-width: 768px) {
 
-    .shop-hero {
-        padding: 22px 0;
+    .shop-main {
+        padding-bottom: 55px;
     }
 
-    .shop-hero-inner {
-        grid-template-columns: 1fr;
-        gap: 18px;
+    .shop-heading {
+        padding: 32px 15px 27px;
     }
 
-    .shop-hero-text {
-        max-width: 100%;
+    .shop-heading h1 {
+        font-size: 27px;
     }
 
-    .shop-title {
-        font-size: 26px;
-    }
-
-    .shop-lead {
-        max-width: 100%;
+    .shop-heading p {
         font-size: 12px;
     }
 
-    .shop-hero-visual img {
+    .shop-browse {
+        gap: 19px;
+        margin-bottom: 25px;
+    }
+
+    .shop-search {
         max-width: 100%;
-        aspect-ratio: 16 / 9;
-    }
-
-    .shop-main {
-        padding: 20px 0 45px;
-    }
-
-
-    /* Category filters */
-
-    .shop-filter-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 14px;
-
-        padding: 14px;
     }
 
     .shop-tabs {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
         gap: 8px;
     }
 
     .shop-tab-btn {
         width: 100%;
-        min-height: 42px;
-        padding: 9px 6px;
-
-        font-size: 10px;
+        min-height: 43px;
+        padding: 9px 7px;
+        font-size: 11px;
     }
 
+    .shop-results-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
 
-    /* Search and controls */
+        padding: 15px 0;
+    }
 
-    .shop-controls {
+    .shop-results-toolbar .shop-controls {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
         gap: 9px;
     }
 
-    .shop-search {
-        grid-column: 1 / -1;
+    .shop-results-toolbar .shop-select,
+    .shop-results-toolbar .shop-reset-btn {
         width: 100%;
         min-width: 0;
-    }
-
-    .shop-search-input {
-        width: 100%;
-        min-height: 44px;
-    }
-
-    .shop-select,
-    .shop-reset-btn {
-        width: 100%;
-        min-width: 0;
-        min-height: 44px;
-        padding: 8px;
-
-        font-size: 10px;
-    }
-
-
-    /* Products information */
-
-    .shop-meta-row {
-        gap: 8px;
-        font-size: 11px;
+        min-height: 43px;
     }
 
     #shopProductsGrid {
-        scroll-margin-top: 165px;
+        scroll-margin-top: 150px;
     }
 
 }
 
 
 /* =================================
-   18. SMALL MOBILE
+   16. SMALL MOBILE
 ================================= */
 
 @media (max-width: 620px) {
 
     .shop-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 18px;
     }
 
     .shop-product-card {
         width: 100%;
     }
 
-    .product-thumb {
-        aspect-ratio: 1 / 1;
-    }
-
     .product-content {
-        padding: 15px;
-        gap: 9px;
-    }
-
-    .product-title {
-        font-size: 13px;
-    }
-
-    .product-desc {
-        font-size: 11px;
+        padding: 16px;
     }
 
     .product-footer {
@@ -719,45 +707,31 @@
         flex: 1;
         min-height: 40px;
         padding-inline: 8px;
-        font-size: 10px;
-    }
-
-    .product-price {
-        font-size: 12px;
     }
 
 }
 
 
 /* =================================
-   19. VERY SMALL MOBILE
+   17. VERY SMALL MOBILE
 ================================= */
 
 @media (max-width: 380px) {
+
+    .shop-heading {
+        padding-inline: 10px;
+    }
+
+    .shop-heading h1 {
+        font-size: 24px;
+    }
 
     .shop-tabs {
         grid-template-columns: 1fr;
     }
 
-    .shop-controls {
+    .shop-results-toolbar .shop-controls {
         grid-template-columns: 1fr;
-    }
-
-    .shop-search {
-        grid-column: 1;
-    }
-
-    .shop-title {
-        font-size: 23px;
-    }
-
-    .shop-filter-bar {
-        padding: 11px;
-    }
-
-    .shop-meta-row {
-        flex-direction: column;
-        align-items: flex-start;
     }
 
     .product-footer {
@@ -766,6 +740,26 @@
 
     .product-actions {
         width: 100%;
+    }
+
+}
+
+
+/* =================================
+   18. ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shop-product-card,
+    .product-thumb img,
+    .shop-tab-btn,
+    .shop-toast {
+        transition: none;
+    }
+
+    .shop-product-card:hover {
+        transform: none;
     }
 
 }

@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   /* =================================
@@ -394,101 +394,156 @@
   /* =================================
        LOAD PRODUCTS FROM API
   ================================= */
+async function loadProductsFromAPI() {
+  try {
+    const response = await fetch(API_BASE_URL + "/products/");
 
-  async function loadProductsFromAPI() {
-    try {
-      const response = await fetch(API_BASE_URL + "/products/");
+    if (!response.ok) {
+      throw new Error(
+        "Products API request failed: " + response.status
+      );
+    }
 
-      if (!response.ok) {
-        throw new Error(
-          "Products API request failed: " + response.status
-        );
-      }
+    const data = await response.json();
 
-      const data = await response.json();
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid products response.");
+    }
 
-      if (!Array.isArray(data)) {
-        throw new Error("Invalid products response.");
-      }
+    const typeMap = {
+      book: "books",
+      novel: "books",
+      notebook: "accessories",
+      bookmark: "accessories",
+      giftcard: "gifts",
+      giftbox: "gifts",
+    };
 
-      const typeMap = {
-        book: "books",
-        novel: "books",
-        notebook: "accessories",
-        bookmark: "accessories",
-        giftcard: "gifts",
-        giftbox: "gifts",
+    // Book subcategories
+    function getBookSubcategory(productName) {
+      const name = normalizeText(productName);
+
+      const subcategories = {
+        heritage: [
+          "الداء والدواء",
+          "صيد الخاطر",
+          "مقدمة ابن خلدون",
+          "حي بن يقظان",
+          "لأنك الله",
+          "فاتتني الصلاة",
+          "كليلة ودمنة",
+          "قصص الأنبياء للأطفال",
+        ],
+
+        "world-novels": [
+          "الجريمة والعقاب",
+          "الإخوة كارامازوف",
+          "البؤساء",
+          "الحفرة",
+          "حيوانات المزرعة",
+          "هاري بوتر",
+          "الخيميائي",
+        ],
+
+        "arabic-literature": [
+          "ثلاثية غرناطة",
+          "رجال في الشمس",
+          "موسم الهجرة إلى الشمال",
+        ],
       };
 
-      const productsFromAPI = data
-        .filter((item) => item.IsActive !== false)
-        .map((item) => {
-          const category =
-            typeMap[String(item.ProductType || "").toLowerCase()];
-
-          if (!category) return null;
-
-          const fallbackProduct = FALLBACK_PRODUCTS.find(
-            (product) => product.category === category
-          );
-
-          const imageValue = item.ImageURL || "";
-
-          const imageURL = imageValue
-            ? imageValue.startsWith("http")
-              ? imageValue
-              : API_BASE_URL +
-                (imageValue.startsWith("/") ? "" : "/") +
-                imageValue
-            : fallbackProduct
-              ? fallbackProduct.image
-              : "";
-
-          return {
-            id: String(item.ProductID),
-            title: item.ProductName || "",
-            author: "",
-            category,
-            categoryLabel: fallbackProduct
-              ? fallbackProduct.categoryLabel
-              : "",
-            subCategory: "all",
-            subCategoryLabel: "",
-            price: Number(item.Price) || 0,
-            image: imageURL,
-            fallback: fallbackProduct
-              ? fallbackProduct.fallback
-              : "",
-            description: item.Description || "",
-            stockQuantity: Number(item.StockQuantity) || 0,
-          };
-        })
-        .filter(Boolean);
-
-      if (productsFromAPI.length === 0) {
-        throw new Error("No usable products returned.");
+      for (const [category, titles] of Object.entries(subcategories)) {
+        if (
+          titles.some((title) =>
+            name.includes(normalizeText(title))
+          )
+        ) {
+          return category;
+        }
       }
 
-      PRODUCTS = productsFromAPI;
-      window.MW_PRODUCTS = PRODUCTS;
-
-      console.info(
-        "Min Waraq: API products loaded.",
-        PRODUCTS.length
-      );
-
-    } catch (error) {
-      console.warn(
-        "Min Waraq: using fallback products.",
-        error
-      );
-
-      PRODUCTS = FALLBACK_PRODUCTS;
-      window.MW_PRODUCTS = PRODUCTS;
+      return "all";
     }
-  }
 
-  window.MW_PRODUCTS = PRODUCTS;
+    const subcategoryLabels = {
+      heritage: "التراث والفكر الإسلامي",
+      "world-novels": "الروايات العالمية",
+      "arabic-literature": "الأدب العربي",
+    };
+
+    const productsFromAPI = data
+      .filter((item) => item.IsActive !== false)
+      .map((item) => {
+        const category =
+          typeMap[String(item.ProductType || "").toLowerCase()];
+
+        if (!category) return null;
+
+        const fallbackProduct = FALLBACK_PRODUCTS.find(
+          (product) => product.category === category
+        );
+
+        const imageValue = item.ImageURL || "";
+
+        const imageURL = imageValue
+          ? imageValue.startsWith("http")
+            ? imageValue
+            : API_BASE_URL +
+              (imageValue.startsWith("/") ? "" : "/") +
+              imageValue
+          : fallbackProduct
+            ? fallbackProduct.image
+            : "";
+
+        const subCategory =
+          category === "books"
+            ? getBookSubcategory(item.ProductName || "")
+            : "all";
+
+        return {
+          id: String(item.ProductID),
+          title: item.ProductName || "",
+          author: "",
+          category,
+          categoryLabel: fallbackProduct
+            ? fallbackProduct.categoryLabel
+            : "",
+          subCategory,
+          subCategoryLabel:
+            subcategoryLabels[subCategory] || "",
+          price: Number(item.Price) || 0,
+          image: imageURL,
+          fallback: fallbackProduct
+            ? fallbackProduct.fallback
+            : "",
+          description: item.Description || "",
+          stockQuantity: Number(item.StockQuantity) || 0,
+        };
+      })
+      .filter(Boolean);
+
+    if (productsFromAPI.length === 0) {
+      throw new Error("No usable products returned.");
+    }
+
+    PRODUCTS = productsFromAPI;
+    window.MW_PRODUCTS = PRODUCTS;
+
+    console.info(
+      "Min Waraq: API products loaded.",
+      PRODUCTS.length
+    );
+
+  } catch (error) {
+    console.warn(
+      "Min Waraq: using fallback products.",
+      error
+    );
+
+    PRODUCTS = FALLBACK_PRODUCTS;
+    window.MW_PRODUCTS = PRODUCTS;
+  }
+}
 
   /* =================================
        PAGE STATE
