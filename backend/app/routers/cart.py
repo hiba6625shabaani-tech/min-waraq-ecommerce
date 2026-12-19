@@ -39,6 +39,7 @@ def build_cart_response(db: Session, user_id: int):
                 "ProductID": product.ProductID,
                 "ProductName": product.ProductName,
                 "Price": product.Price,
+                "StockQuantity": product.StockQuantity,
                 "ImageURL": product.ImageURL
             },
             "Subtotal": subtotal

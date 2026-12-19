@@ -304,10 +304,10 @@ class CartProductResponse(BaseModel):
     ProductID: int
     ProductName: str
     Price: Decimal
+    StockQuantity: int
     ImageURL: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
-
 
 class CartItemDetailResponse(BaseModel):
     CartItemID: int

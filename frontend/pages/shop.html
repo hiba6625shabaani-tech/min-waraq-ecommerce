@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>المتجر | من ورق - MIN WARAQ</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/shop-page.css">
+
+</head>
+
+<body>
+
+    <!-- Shared Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <main>
+
+        <!-- Shop Products -->
+        <section class="shop-main" aria-label="منتجات المتجر">
+
+            <div class="container">
+
+                <!-- Shop Heading -->
+                <div class="shop-heading">
+
+                    <span class="shop-heading-label">
+                        MIN WARAQ COLLECTION
+                    </span>
+
+                    <h1>تصفّح مجموعتنا</h1>
+
+                    <p>
+                        اختيارات ورقية وأدبية ترافق لحظاتك الجميلة.
+                    </p>
+
+                </div>
+
+
+                <!-- Shop Browse -->
+                <div class="shop-browse">
+
+                    <!-- Search -->
+                    <div class="shop-search">
+
+                        <input
+                            type="search"
+                            id="shopSearchInput"
+                            class="shop-search-input"
+                            placeholder="ابحثي عن كتاب أو منتج..."
+                            aria-label="البحث عن المنتجات"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- Categories -->
+                    <div
+                        id="shopCategoryTabs"
+                        class="shop-tabs"
+                        role="group"
+                        aria-label="تصنيف المنتجات"
+                    >
+
+                        <button
+                            type="button"
+                            class="shop-tab-btn active"
+                            data-category="all"
+                            aria-pressed="true"
+                        >
+                            الكل
+                        </button>
+
+                        <button
+                            type="button"
+                            class="shop-tab-btn"
+                            data-category="books"
+                            aria-pressed="false"
+                        >
+                            الكتب والروايات
+                        </button>
+
+                        <button
+                            type="button"
+                            class="shop-tab-btn"
+                            data-category="accessories"
+                            aria-pressed="false"
+                        >
+                            مستلزمات القراءة
+                        </button>
+
+                        <button
+                            type="button"
+                            class="shop-tab-btn"
+                            data-category="gifts"
+                            aria-pressed="false"
+                        >
+                            الهدايا الأدبية
+                        </button>
+
+                    </div>
+
+
+                    <!-- Results Toolbar -->
+                    <div class="shop-results-toolbar">
+
+                        <!-- Sorting and Filters -->
+                        <div class="shop-controls">
+
+                            <!-- Book Subcategories -->
+                            <select
+                                id="bookSubcategorySelect"
+                                class="shop-select"
+                                aria-label="أقسام الكتب"
+                                hidden
+                            >
+
+                                <option value="all">
+                                    كل أقسام الكتب
+                                </option>
+
+                                <option value="heritage">
+                                    التراث والفكر الإسلامي
+                                </option>
+
+                                <option value="world-novels">
+                                    الروايات العالمية
+                                </option>
+
+                                <option value="arabic-literature">
+                                    الأدب العربي
+                                </option>
+
+                            </select>
+
+
+                            <!-- Sorting -->
+                            <select
+                                id="shopSortSelect"
+                                class="shop-select"
+                                aria-label="ترتيب المنتجات"
+                            >
+
+                                <option value="default">
+                                    الترتيب الافتراضي
+                                </option>
+
+                                <option value="price-asc">
+                                    السعر: من الأقل إلى الأعلى
+                                </option>
+
+                                <option value="price-desc">
+                                    السعر: من الأعلى إلى الأقل
+                                </option>
+
+                                <option value="name-asc">
+                                    الاسم: أ - ي
+                                </option>
+
+                            </select>
+
+
+                            <!-- Reset -->
+                            <button
+                                type="button"
+                                id="shopResetBtn"
+                                class="shop-reset-btn"
+                            >
+                                إعادة ضبط
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Products Grid -->
+                <div
+                    id="shopProductsGrid"
+                    class="shop-grid"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Shared Footer -->
+    <div id="footer-placeholder"></div>
+
+
+    <!-- Cart Notification -->
+    <div
+        id="shopToast"
+        class="shop-toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- Shared Commerce Functions -->
+    <script src="../js/commerce-common.js"></script>
+
+    <!-- Shop JavaScript -->
+    <script src="../js/shop.js"></script>
+
+</body>
+
+</html>

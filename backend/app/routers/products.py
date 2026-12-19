@@ -1,6 +1,6 @@
 from pathlib import Path
 from uuid import uuid4
-
+from PIL import Image
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
@@ -185,16 +185,9 @@ async def upload_product_image(
         )
 
     allowed_types = {
-        "image/jpeg": (".jpg", lambda data: data.startswith(b"\xff\xd8\xff")),
-        "image/png": (".png", lambda data: data.startswith(b"\x89PNG\r\n\x1a\n")),
-        "image/webp": (
-            ".webp",
-            lambda data: (
-                len(data) >= 12
-                and data[:4] == b"RIFF"
-                and data[8:12] == b"WEBP"
-            )
-        )
+        "image/jpeg": "JPEG",
+        "image/png": "PNG",
+        "image/webp": "WEBP"
     }
 
     if image.content_type not in allowed_types:
@@ -211,12 +204,40 @@ async def upload_product_image(
             detail="Image size must not exceed 5 MB"
         )
 
-    extension, validate_signature = allowed_types[image.content_type]
+    try:
+        from io import BytesIO
 
-    if not validate_signature(file_content):
+        img = Image.open(BytesIO(file_content))
+        img.verify()
+
+        img = Image.open(BytesIO(file_content))
+
+        if img.format not in allowed_types.values():
+            raise ValueError("Unsupported image format")
+
+        output = BytesIO()
+
+        if img.format == "PNG":
+            img.save(output, format="PNG", optimize=True)
+            extension = ".png"
+
+        elif img.format == "JPEG":
+            if img.mode not in ("RGB", "L"):
+                img = img.convert("RGB")
+
+            img.save(output, format="JPEG", quality=90, optimize=True)
+            extension = ".jpg"
+
+        else:
+            img.save(output, format="WEBP", quality=90)
+            extension = ".webp"
+
+        file_content = output.getvalue()
+
+    except Exception:
         raise HTTPException(
             status_code=400,
-            detail="Invalid image file"
+            detail="Invalid or corrupted image file"
         )
 
     image_directory = (
