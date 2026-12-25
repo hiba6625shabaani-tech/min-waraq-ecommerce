@@ -10,7 +10,7 @@ async function renderCheckout() {
   host.innerHTML = `<div class="checkout-layout"><form id="checkout-form" class="commerce-card checkout-form-card" novalidate>
     <h2>بيانات التوصيل</h2><div class="form-grid">
       <div class="mw-field full"><label for="full-name">الاسم الكامل *</label><input id="full-name" name="fullName" autocomplete="name" required maxlength="300" placeholder="اكتب اسمك الكامل"></div>
-      <div class="mw-field"><label for="phone">رقم الهاتف *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+\\s-]{8,20}" placeholder="09XXXXXXXX"></div>
+      <div class="mw-field"><label for="phone">رقم الهاتف *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ -]{8,20}" placeholder="09XXXXXXXX"></div>
       <div class="mw-field"><label for="city">المدينة *</label><input id="city" name="city" required maxlength="200" placeholder="مثلاً: طرابلس"></div>
       <div class="mw-field"><label for="district">المنطقة / الحي</label><input id="district" name="district" maxlength="200" placeholder="المنطقة"></div>
       <div class="mw-field"><label for="street">الشارع والعنوان *</label><input id="street" name="street" required maxlength="400" placeholder="اسم الشارع أو أقرب معلم"></div>

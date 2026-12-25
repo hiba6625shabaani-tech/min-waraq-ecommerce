@@ -13,6 +13,26 @@ async function loadComponent(elementId, filePath) {
 
         element.innerHTML = await response.text();
 
+        // Update cart count after loading the navbar
+        if (elementId === "navbar-placeholder") {
+            try {
+                const cart = JSON.parse(
+                    localStorage.getItem("minWaraqCart") || "[]"
+                );
+
+                const count = cart.reduce(
+                    (sum, item) => sum + Number(item.Quantity ?? item.qty ?? 0),
+                    0
+                );
+
+                element.querySelectorAll(".cart-count").forEach(counter => {
+                    counter.textContent = count;
+                });
+            } catch (error) {
+                console.error("Failed to update home cart count:", error);
+            }
+        }
+
         // Highlight the current navigation page
         const currentPath = window.location.pathname;
         const navLinks = element.querySelectorAll(".nav-links a");
@@ -62,7 +82,7 @@ async function loadFeaturedProducts() {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:8001/products/");
+        const response = await fetch("http://127.0.0.1:8000/products/");
 
         if (!response.ok) {
             throw new Error("Failed to load products");
@@ -82,7 +102,7 @@ async function loadFeaturedProducts() {
             card.className = "product-card";
 
             const imageUrl = product.ImageURL
-                ? `http://127.0.0.1:8001${product.ImageURL.startsWith("/")
+                ? `http://127.0.0.1:8000${product.ImageURL.startsWith("/")
                     ? product.ImageURL
                     : "/" + product.ImageURL}`
                 : null;
@@ -102,7 +122,7 @@ async function loadFeaturedProducts() {
                     <h3>${product.ProductName}</h3>
                     <p>${product.Description}</p>
                     <span class="product-price">
-                        ${Number(product.Price).toFixed(3)} د.ل
+                        ${Number(product.Price).toFixed(3)} \u062F.\u0644
                     </span>
                 </div>
             `;
