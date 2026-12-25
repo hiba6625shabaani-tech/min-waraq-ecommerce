@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const togglePassword = document.getElementById("togglePassword");
     const authMessage = document.getElementById("authMessage");
 
-    const API_BASE_URL = "http://127.0.0.1:8001";
+    const API_BASE_URL = "http://127.0.0.1:8000";
 
     // Show / Hide Password
     togglePassword.addEventListener("click", () => {
@@ -85,6 +85,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "access_token",
                 data.access_token
             );
+
+            // Sync Local Cart with Account Cart
+            await mwSyncLocalCartToAccount();
 
             // Redirect to Store
             window.location.href = "../index.html";

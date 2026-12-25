@@ -197,3 +197,123 @@ async function mwLoadSharedComponents() {
 }
 
 document.addEventListener("DOMContentLoaded", mwLoadSharedComponents);
+// =================================
+// Sync Local Cart with Account Cart
+// =================================
+
+async function mwSyncLocalCartToAccount() {
+    const SYNC_KEY = "minWaraqCartSyncPlan";
+
+    if (!mwGetToken()) {
+        throw new Error("يجب تسجيل الدخول أولاً.");
+    }
+
+    let localCart = mwGetCart();
+
+    if (!localCart.length) {
+        return true;
+    }
+
+    let plan = null;
+
+    try {
+        plan = JSON.parse(localStorage.getItem(SYNC_KEY));
+    } catch (_) {
+        plan = null;
+    }
+
+    // Create a plan only once.
+    if (!plan) {
+        const remoteCart = await mwApi("/cart/");
+
+        const remoteItems = remoteCart.Items || [];
+
+        plan = {
+            items: localCart.map(item => {
+                const productId = Number(item.ProductID);
+                const localQuantity = Number(item.Quantity);
+
+                const remoteItem = remoteItems.find(
+                    row => Number(row.Product.ProductID) === productId
+                );
+
+                const remoteQuantity = remoteItem
+                    ? Number(remoteItem.Quantity)
+                    : 0;
+
+                return {
+                    ProductID: productId,
+                    LocalQuantity: localQuantity,
+                    TargetQuantity: remoteQuantity + localQuantity
+                };
+            })
+        };
+
+        localStorage.setItem(SYNC_KEY, JSON.stringify(plan));
+    }
+
+    // Reconcile each product using the current server quantity.
+    for (const item of plan.items) {
+        const currentCart = await mwApi("/cart/");
+
+        const currentItem = (currentCart.Items || []).find(
+            row => Number(row.Product.ProductID) === item.ProductID
+        );
+
+        const currentQuantity = currentItem
+            ? Number(currentItem.Quantity)
+            : 0;
+
+        const difference = item.TargetQuantity - currentQuantity;
+
+        if (difference > 0) {
+            await mwApi("/cart/", {
+                method: "POST",
+                body: JSON.stringify({
+                    ProductID: item.ProductID,
+                    Quantity: difference
+                })
+            });
+        }
+    }
+
+    // Verify the final quantities.
+    const finalCart = await mwApi("/cart/");
+    const finalItems = finalCart.Items || [];
+
+    for (const item of plan.items) {
+        const serverItem = finalItems.find(
+            row => Number(row.Product.ProductID) === item.ProductID
+        );
+
+        const finalQuantity = serverItem
+            ? Number(serverItem.Quantity)
+            : 0;
+
+        if (finalQuantity < item.TargetQuantity) {
+            throw new Error("لم تكتمل مزامنة السلة. يرجى إعادة المحاولة.");
+        }
+    }
+
+    // Remove only the quantities included in this sync plan.
+    const updatedLocalCart = mwGetCart()
+        .map(item => {
+            const syncedItem = plan.items.find(
+                synced => synced.ProductID === Number(item.ProductID)
+            );
+
+            if (!syncedItem) return item;
+
+            return {
+                ...item,
+                Quantity: Number(item.Quantity) - syncedItem.LocalQuantity
+            };
+        })
+        .filter(item => Number(item.Quantity) > 0);
+
+    mwSaveCart(updatedLocalCart);
+
+    localStorage.removeItem(SYNC_KEY);
+
+    return true;
+}

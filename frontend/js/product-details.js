@@ -1,5 +1,4 @@
-
-const DETAILS_API_BASE_URL = "http://127.0.0.1:8001";
+const DETAILS_API_BASE_URL = "http://127.0.0.1:8000";
 
 function getProductId() {
   return new URLSearchParams(window.location.search).get("id");
@@ -117,7 +116,7 @@ function renderProduct(product, container) {
       }
     } catch (error) {
       console.error("Failed to add product to cart:", error);
-      cartMessage.textContent = "تعذرت إضافة المنتج. حاولي مجددًا.";
+      cartMessage.textContent = "تعذرت إضافة المنتج. حاول مجددًا.";
     } finally {
       addButton.disabled = product.stockQuantity <= 0;
     }
@@ -168,5 +167,3 @@ function showProductError(container, message) {
 }
 
 document.addEventListener("DOMContentLoaded", loadProductDetails);
-
-
