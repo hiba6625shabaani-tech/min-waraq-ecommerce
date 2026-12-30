@@ -229,6 +229,39 @@ button {
     font-size: 10px;
 }
 
+/* Login Icon */
+.login-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform: translateX(12px);
+    color: var(--color-brown);
+    transition: color 0.2s ease;
+}
+
+.login-link:hover {
+    color: var(--color-olive);
+}
+
+.login-link svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Cart and Login Group */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    flex-shrink: 0;
+}
+
 /* Responsive Navbar */
 
 @media (max-width: 1050px) {
@@ -1062,3 +1095,78 @@ button {
     
 }
 
+/* =================================
+   MIN WARAQ - Legal Pages
+================================= */
+
+.legal-page {
+    max-width: 900px;
+    margin: 70px auto;
+    padding: 55px 65px;
+    background-color: #FFFFFF;
+    border: 1px solid #EDE6DA;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(64, 58, 51, 0.05);
+    color: #403A33;
+    line-height: 2;
+    text-align: right;
+}
+
+.legal-page h1 {
+    color: #65745B;
+    font-size: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #EDE6DA;
+}
+
+.legal-page > p:first-of-type {
+    color: #B78368;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.legal-page h3 {
+    color: #65745B;
+    font-size: 19px;
+    margin-top: 28px;
+    margin-bottom: 8px;
+}
+
+.legal-page p,
+.legal-page li {
+    font-size: 15px;
+    color: #625B52;
+}
+
+.legal-page ul {
+    padding-right: 25px;
+}
+
+.legal-page li {
+    margin-bottom: 5px;
+}
+
+.legal-page strong {
+    color: #403A33;
+}
+
+@media (max-width: 768px) {
+    .legal-page {
+        margin: 30px 15px;
+        padding: 30px 22px;
+    }
+
+    .legal-page h1 {
+        font-size: 25px;
+    }
+
+    .legal-page h3 {
+        font-size: 17px;
+    }
+
+    .legal-page p,
+    .legal-page li {
+        font-size: 14px;
+    }
+}

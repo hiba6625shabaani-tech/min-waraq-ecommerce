@@ -389,7 +389,7 @@
   ];
 
   const FALLBACK_PRODUCTS = PRODUCTS;
-  const API_BASE_URL = "http://127.0.0.1:8001";
+  const API_BASE_URL = "http://127.0.0.1:8000";
 
   /* =================================
        LOAD PRODUCTS FROM API
@@ -1239,7 +1239,7 @@ async function loadProductsFromAPI() {
     }
   }
 
-  /* =================================
+   /* =================================
        INITIALIZE
   ================================= */
 
@@ -1248,10 +1248,13 @@ async function loadProductsFromAPI() {
 
     bindEvents();
 
+    // Load products from the database API.
     await loadProductsFromAPI();
 
+    // Display products after loading.
     updatePage();
 
+    // Update cart count.
     await refreshCartCount();
 
     // Automatically show products when arriving
@@ -1271,13 +1274,11 @@ async function loadProductsFromAPI() {
     }
   }
 
-  // Run only on the shop page.
+  // Make products available globally.
+  window.MW_PRODUCTS = PRODUCTS;
 
-  if (
-    window.location.pathname
-      .toLowerCase()
-      .endsWith("/shop.html")
-  ) {
+  // Initialize only on pages containing the shop grid.
+  if (elements.grid) {
     if (document.readyState === "loading") {
       document.addEventListener(
         "DOMContentLoaded",
