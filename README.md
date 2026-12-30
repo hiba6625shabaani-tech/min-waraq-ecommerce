@@ -1,4 +1,4 @@
-# MIN WARAQ | Ù…Ù† ÙˆØ±Ù‚
+# MIN WARAQ | من ورق‚
 
 **An Arabic-First Literary E-Commerce Web Application**
 
